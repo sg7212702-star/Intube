@@ -171,7 +171,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
 const OPERATOR_MODEL_URL='https://mint.gg/free-3d-models/download/indian-army-soldier.glb';
 let sharedOperator=null;
 const operatorLoader=new GLTFLoader();
-operatorLoader.load(OPERATOR_MODEL_URL,gltf=>{sharedOperator=gltf.scene;sharedOperator.scale.setScalar(1.55);sharedOperator.rotation.y=Math.PI;initLobbyOperator();},undefined,err=>{console.warn('3D operator model could not load',err);const host=document.getElementById('lobbyCharacter3d');if(host)host.innerHTML='<div style="color:#ffd56a;text-align:center;padding-top:45%">3D OPERATOR MODEL<br><small>MODEL DOWNLOAD FAILED</small></div>';});
+operatorLoader.load(OPERATOR_MODEL_URL,gltf=>{sharedOperator=gltf.scene;sharedOperator.scale.setScalar(1.55);sharedOperator.rotation.y=Math.PI;if(window.activePlayer&&!window.activePlayer.userData.hasRealOperator){const lateModel=sharedOperator.clone(true);lateModel.scale.setScalar(1);lateModel.rotation.y=Math.PI;window.activePlayer.add(lateModel);window.activePlayer.userData.hasRealOperator=true;}initLobbyOperator();},undefined,err=>{console.warn('3D operator model could not load',err);const host=document.getElementById('lobbyCharacter3d');if(host)host.innerHTML='<div style="color:#ffd56a;text-align:center;padding-top:45%">3D OPERATOR MODEL<br><small>MODEL DOWNLOAD FAILED</small></div>';});
 function initLobbyOperator(){const host=document.getElementById('lobbyCharacter3d');if(!host||!sharedOperator)return;host.innerHTML='';const s=new THREE.Scene();s.background=null;const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,1.7,6.2);cam.lookAt(0,1.55,0);s.add(new THREE.HemisphereLight(0xe5f5ff,0x28333a,2.2));const key=new THREE.DirectionalLight(0xffe0b0,3);key.position.set(-3,6,5);s.add(key);const rim=new THREE.DirectionalLight(0x65cfff,2);rim.position.set(4,3,-3);s.add(rim);const model=sharedOperator.clone(true);model.position.y=-1.55;s.add(model);const r=new THREE.WebGLRenderer({alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.setSize(host.clientWidth,host.clientHeight);r.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(r.domElement);const tick=()=>{if(!host.isConnected)return;model.rotation.y=Math.PI+Math.sin(performance.now()*.00035)*.12;r.render(s,cam);requestAnimationFrame(tick)};tick();window.addEventListener('resize',()=>{if(!host.isConnected)return;cam.aspect=host.clientWidth/host.clientHeight;cam.updateProjectionMatrix();r.setSize(host.clientWidth,host.clientHeight)});}
 
 window.launch3DScene = function(){
@@ -233,8 +233,8 @@ window.launch3DScene = function(){
  const clouds=[];for(let i=0;i<14;i++){const cl=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.55}));cl.scale.set(15,4,8);cl.position.set(-260+i*43,105+(i%3)*7,-220+(i%5)*35);scene.add(cl);clouds.push(cl)}
 
  // Third-person playable ground view: player remains visible while camera orbits 360 degrees.
- const player=new THREE.Group();player.position.set(0,-3.5,35);scene.add(player);
- if(sharedOperator){const realOperator=sharedOperator.clone(true);realOperator.scale.setScalar(1.55);realOperator.rotation.y=Math.PI;realOperator.position.y=0;player.add(realOperator);}
+ const player=new THREE.Group();player.position.set(0,-3.5,35);scene.add(player);window.activePlayer=player;
+ if(sharedOperator){const realOperator=sharedOperator.clone(true);realOperator.scale.setScalar(1);realOperator.rotation.y=Math.PI;realOperator.position.y=0;player.add(realOperator);player.userData.hasRealOperator=true;}
  const skin=new THREE.MeshStandardMaterial({color:0xb9825e,roughness:.82});
  const dark=new THREE.MeshStandardMaterial({color:0x202c35,roughness:.82});
  const vest=new THREE.MeshStandardMaterial({color:0x53664c,roughness:.9});
