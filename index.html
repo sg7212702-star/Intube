@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="20270101-10">
+<meta name="app-build" content="20270101-11">
 <link rel="manifest" href="./manifest.json?v=20270101-06">
 <meta name="description" content="MAX BATTLE PRO — Survive. Fight. Dominate.">
 <title>MAX BATTLE PRO</title>
@@ -255,7 +255,7 @@ window.launch3DScene = function(){
  const clouds=[];for(let i=0;i<14;i++){const cl=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.55}));cl.scale.set(15,4,8);cl.position.set(-260+i*43,105+(i%3)*7,-220+(i%5)*35);scene.add(cl);clouds.push(cl)}
 
  // Third-person playable ground view: player remains visible while camera orbits 360 degrees.
- const player=new THREE.Group();player.position.set(0,-1.6,35);scene.add(player);window.activePlayer=player;
+ const groundHeight=(x,z)=>{const n=Math.sin(x*.038)*Math.cos(z*.031)*2.4+Math.sin((x+z)*.071)*.9+Math.cos(z*.092-x*.047)*.65;const hill=Math.max(0,1-Math.hypot(x+35,z-25)/105);const edge=Math.max(Math.abs(x)/195,Math.abs(z)/175);const fade=Math.max(0,Math.min(1,(1-edge)*8));return -8+(-3.5+n+hill*10+8)*fade};const player=new THREE.Group();player.position.set(0,groundHeight(0,35),35);scene.add(player);window.activePlayer=player;
  if(sharedOperator){const realOperator=sharedOperator.clone(true);realOperator.scale.setScalar(1);realOperator.rotation.y=Math.PI;realOperator.position.y=0;player.add(realOperator);player.userData.hasRealOperator=true;}
  const skin=new THREE.MeshStandardMaterial({color:0xb9825e,roughness:.82});
  const dark=new THREE.MeshStandardMaterial({color:0x202c35,roughness:.82});
@@ -285,7 +285,7 @@ window.launch3DScene = function(){
  renderer.domElement.addEventListener('pointermove',e=>{if(lookOn){yaw-=(e.clientX-lastX)*.006;pitch=Math.max(-.12,Math.min(.72,pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY}});
  renderer.domElement.addEventListener('pointerup',()=>lookOn=false);renderer.domElement.addEventListener('pointercancel',()=>lookOn=false);
  const keys={};window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
- document.getElementById('jump3d').onclick=()=>{player.position.y=-.7;setTimeout(()=>player.position.y=-1.6,420)};
+ let jumpUntil=0;document.getElementById('jump3d').onclick=()=>{jumpUntil=performance.now()+420};
  document.getElementById('fire3d').addEventListener('pointerdown',()=>{fireHeld=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>document.getElementById('fire3d').addEventListener(ev,()=>fireHeld=false));
  document.getElementById('exit3d').onclick=()=>location.reload();
  const clock=new THREE.Clock();let yawBody=0;
@@ -297,7 +297,7 @@ window.launch3DScene = function(){
   const dir=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
   player.position.addScaledVector(dir,-forward*dt*10);player.position.addScaledVector(side,strafe*dt*9);
   player.position.x=THREE.MathUtils.clamp(player.position.x,-155,155);player.position.z=THREE.MathUtils.clamp(player.position.z,-145,150);
-  if(moving){yawBody=Math.atan2(-dir.x*forward+side.x*strafe,-dir.z*forward+side.z*strafe);player.rotation.y=yawBody;player.position.y=Math.abs(Math.sin(performance.now()*.012))*.055}
+  if(moving){yawBody=Math.atan2(-dir.x*forward+side.x*strafe,-dir.z*forward+side.z*strafe);player.rotation.y=yawBody;player.position.y=groundHeight(player.position.x,player.position.z)+(performance.now()<jumpUntil?Math.sin((jumpUntil-performance.now())/420*Math.PI)*1.5:Math.abs(Math.sin(performance.now()*.012))*.035)}
   const behind=new THREE.Vector3(Math.sin(yaw)*8,3.5+pitch*8,Math.cos(yaw)*8);
   const target=player.position.clone().add(new THREE.Vector3(0,1.65,0));
   camera.position.lerp(target.clone().add(behind),.16);camera.lookAt(target);
