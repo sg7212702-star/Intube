@@ -1,24 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="Max Battle Pro — mobile game project.">
-  <title>Max Battle Pro</title>
-  <style>
-    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080b12;color:#f4f7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-    body{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#182b40 0,#0b1421 42%,#080b12 78%)}
-    main{width:min(100%,560px);text-align:center;padding:36px 22px;border:1px solid #ffffff18;border-radius:24px;background:#0c1420b8;box-shadow:0 24px 80px #0008}
-    .mark{font-size:42px;line-height:1;margin-bottom:18px}h1{margin:0;font-size:clamp(28px,7vw,46px);letter-spacing:.07em;font-weight:900}p{margin:14px auto 0;max-width:390px;color:#a9b8ca;line-height:1.6;font-size:14px}.tag{display:inline-block;margin-top:24px;padding:8px 13px;border:1px solid #69b8ff55;border-radius:999px;color:#9bd2ff;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="MAX BATTLE PRO — survive, fight, dominate.">
+<title>MAX BATTLE PRO</title>
+<style>
+:root{color-scheme:dark;--gold:#f4c46b;--cyan:#7de5f2;--muted:#9baabd;--panel:#0c1725d9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070b12;color:#f5f7fb;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 35%,#1b3445 0,#101d2b 35%,#080e18 72%,#05080e 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(115deg,transparent 20%,#9ceaff0c 50%,transparent 75%),repeating-linear-gradient(0deg,transparent 0 49px,#b4d9ff08 50px)}
+.app{position:relative;min-height:100svh;max-width:1180px;margin:auto;padding:16px clamp(14px,3vw,34px) 24px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}.brand{display:flex;align-items:center;gap:10px}.emblem{width:38px;height:38px;display:grid;place-items:center;border:1px solid #e9bd6b88;background:linear-gradient(145deg,#e9bd6b2c,#10202b);transform:rotate(45deg);border-radius:9px;color:var(--gold);font-size:22px}.emblem span{transform:rotate(-45deg)}.brand strong{display:block;font-size:clamp(14px,2vw,19px);letter-spacing:.13em}.brand small{display:block;color:#9caec0;font-size:9px;letter-spacing:.22em;margin-top:3px}.top-right{display:flex;align-items:center;gap:8px}.currency{border:1px solid #ffffff20;background:#0a1421bd;border-radius:9px;padding:8px 11px;color:#dce7f1;font-size:12px}.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid #ffffff25;background:#101d2b;color:#dce8f4;font-size:17px}
+.hero{position:relative;flex:1;min-height:440px;display:flex;align-items:center;justify-content:center;isolation:isolate;margin:8px 0 0;overflow:hidden;border-radius:22px}
+.scene{position:absolute;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(180deg,#172e40 0%,#284452 37%,#172c36 60%,#101b22 100%)}
+.sun{position:absolute;width:180px;height:180px;left:50%;top:17%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#f5d69a 0,#e9b77a66 36%,transparent 70%);filter:blur(2px)}
+.mountain{position:absolute;bottom:20%;width:0;height:0;border-left:40vw solid transparent;border-right:40vw solid transparent;border-bottom:42vh solid #172b32;opacity:.95}.mountain.one{left:-20%;border-bottom-color:#233b40}.mountain.two{right:-28%;border-left-width:48vw;border-right-width:48vw;border-bottom-width:34vh;border-bottom-color:#14282f}
+.city{position:absolute;bottom:16%;left:0;right:0;height:38%;display:flex;align-items:end;justify-content:space-around;gap:4px;opacity:.85}.tower{width:8%;height:55%;background:linear-gradient(90deg,#14232c,#34454a 48%,#101e27);border:1px solid #9db6b322;position:relative;box-shadow:0 0 25px #0004}.tower:nth-child(2){height:82%;width:10%}.tower:nth-child(3){height:66%;width:7%}.tower:nth-child(4){height:100%;width:11%}.tower:nth-child(5){height:74%;width:9%}.tower:nth-child(6){height:48%;width:7%}.tower:after{content:"";position:absolute;inset:9px 5px;background:repeating-linear-gradient(0deg,transparent 0 13px,#e9c77c33 14px 16px),repeating-linear-gradient(90deg,transparent 0 12px,#d4e7f033 13px 15px)}
+.ground{position:absolute;bottom:0;left:-5%;right:-5%;height:24%;background:linear-gradient(180deg,#1a2b2c,#080e14);clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}.mist{position:absolute;bottom:18%;left:-10%;right:-10%;height:17%;background:#9eb6b31c;filter:blur(20px)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07101bd9 0%,#07101b72 40%,#07101b16 70%,#07101b70 100%),linear-gradient(0deg,#070b12 0%,transparent 32%,#08111b44 100%)}
+.copy{position:relative;z-index:1;width:min(48%,460px);margin-right:auto;padding:28px 0 32px  clamp(8px,4vw,48px)}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.28em;font-weight:800}.copy h1{font-size:clamp(38px,7vw,76px);line-height:.94;letter-spacing:-.045em;margin:14px 0 12px;font-weight:950;text-shadow:0 8px 30px #0008}.copy h1 span{display:block;color:var(--gold)}.copy p{color:#b8c8d4;max-width:330px;font-size:13px;line-height:1.6;margin:0}.play{margin-top:25px;width:min(100%,260px);border:0;border-radius:7px;padding:15px 18px;background:linear-gradient(110deg,#f6d48c,#d59a42);color:#17130d;font-weight:950;letter-spacing:.12em;box-shadow:0 8px 30px #d99b3b35;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,6% 100%,0 75%)}.play:active{transform:scale(.98)}.play small{display:block;font-size:9px;letter-spacing:.2em;margin-top:3px;font-weight:700}
+.soldier{position:absolute;z-index:0;right:10%;bottom:8%;height:83%;width:35%;max-width:350px;display:flex;justify-content:center;align-items:end;filter:drop-shadow(0 18px 25px #0009)}.body-shape{position:relative;width:52%;height:75%;background:linear-gradient(100deg,#101820,#39434a 48%,#111a22);clip-path:polygon(35% 0,65% 0,83% 12%,94% 35%,80% 47%,74% 68%,88% 100%,56% 100%,48% 73%,39% 100%,8% 100%,24% 62%,17% 40%,5% 20%);border:1px solid #a7b6bc}.head{position:absolute;top:2%;left:40%;width:22%;height:20%;border-radius:40% 40% 46% 46%;background:linear-gradient(90deg,#8b684d,#d3a77a 55%,#644a3b);box-shadow:0 -10px 0 -3px #1a2228}.vest{position:absolute;top:23%;left:27%;width:48%;height:39%;background:linear-gradient(90deg,#26342f,#59604d,#1c2927);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border:2px solid #b5a16c55}.rifle{position:absolute;width:90%;height:8px;background:#12171b;right:-36%;top:42%;transform:rotate(-24deg);border-radius:5px;box-shadow:0 0 0 2px #56616a55}.rifle:after{content:"";position:absolute;right:4%;top:-5px;width:18%;height:18px;background:#1a2228;border-radius:2px}
+.bottom{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;margin-top:12px}.tile{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:13px 15px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(120deg,#122131e8,#0b1420e8);min-height:66px}.tile strong{display:block;font-size:12px;letter-spacing:.08em}.tile small{display:block;color:#94a8ba;font-size:10px;margin-top:4px}.tile b{font-size:18px;color:var(--gold)}.tile.active{border-color:#e8bd6b88;background:linear-gradient(120deg,#49351d88,#111b28)}
+.status{display:flex;align-items:center;gap:7px;color:#91a6b9;font-size:10px;letter-spacing:.08em;margin:12px 3px 0}.dot{width:7px;height:7px;background:#6fe2a2;border-radius:50%;box-shadow:0 0 10px #6fe2a2}
+.modal-wrap{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;background:#02060bd9;backdrop-filter:blur(8px)}.modal-wrap.show{display:grid}.modal{width:min(100%,430px);border:1px solid #ffffff2c;border-radius:17px;background:linear-gradient(145deg,#172638,#0a111b);padding:22px;box-shadow:0 25px 80px #000b}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:19px;letter-spacing:.1em;margin:0}.close{border:0;background:#ffffff12;border-radius:8px;width:34px;height:34px;font-size:18px}.modal p{color:#aab9c8;font-size:13px;line-height:1.6}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.choice{border:1px solid #ffffff25;border-radius:9px;background:#0b1521;padding:12px 4px;font-size:11px}.choice.selected{border-color:var(--gold);color:var(--gold);background:#e8bd6b12}.confirm{width:100%;border:0;border-radius:8px;background:var(--gold);color:#17130d;padding:13px;font-weight:900;letter-spacing:.1em}.hint{font-size:10px!important;color:#8295a8!important;margin-top:13px}
+@media(max-width:650px){.app{padding:12px 12px 18px}.hero{min-height:470px;align-items:end}.copy{width:75%;padding:0 0 24px 14px;margin:0 auto 0 0}.copy h1{font-size:clamp(38px,11vw,58px)}.copy p{max-width:260px;font-size:12px}.soldier{right:-2%;height:65%;width:52%;bottom:17%;opacity:.9}.hero:after{background:linear-gradient(90deg,#07101bc9 0%,#07101b70 50%,#07101b22 100%),linear-gradient(0deg,#070b12 0%,transparent 40%)}.bottom{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:1/-1}.currency{padding:7px 8px;font-size:10px}.brand strong{font-size:13px}.brand small{font-size:8px}.status{font-size:9px}}
+@media(max-width:380px){.soldier{right:-10%;width:58%}.copy{width:83%}.bottom{gap:7px}.tile{padding:11px}.top-right{gap:5px}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="mark" aria-hidden="true">✦</div>
-    <h1>MAX BATTLE PRO</h1>
-    <p>New mobile game project. The game world and controls will be added here.</p>
-    <span class="tag">Development build</span>
-  </main>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="emblem"><span>✦</span></div><div><strong>MAX BATTLE PRO</strong><small>SURVIVE · FIGHT · DOMINATE</small></div></div>
+ <div class="top-right"><div class="currency">◈ <b>0</b></div><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+</header>
+<main class="hero" aria-label="Game lobby">
+ <div class="scene" aria-hidden="true"><div class="sun"></div><div class="mountain one"></div><div class="mountain two"></div><div class="city"><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i></div><div class="mist"></div><div class="ground"></div></div>
+ <section class="copy"><div class="eyebrow">BATTLE ROYALE • SEASON 01</div><h1>DROP IN.<span>RISE UP.</span></h1><p>Enter the battlefield. Gear up, outplay your rivals and become the last one standing.</p><button class="play" id="playBtn">▶ &nbsp; START MATCH<small>CHOOSE YOUR BATTLE MODE</small></button></section>
+ <div class="soldier" aria-hidden="true"><div class="body-shape"><i class="head"></i><i class="vest"></i><i class="rifle"></i></div></div>
+</main>
+<section class="bottom">
+ <button class="tile active" data-panel="mode"><div><strong>BATTLE MODE</strong><small id="modeLabel">CLASSIC · SOLO</small></div><b>⌄</b></button>
+ <button class="tile" data-panel="character"><div><strong>CHARACTER</strong><small>Operator profile</small></div><b>◉</b></button>
+ <button class="tile" data-panel="inventory"><div><strong>INVENTORY</strong><small>Loadout & gear</small></div><b>▣</b></button>
+</section>
+<div class="status"><i class="dot"></i> GAME LOBBY READY <span>·</span> DEVELOPMENT BUILD</div>
+</div>
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <section class="modal"><div class="modal-head"><h2 id="modalTitle">BATTLE MODE</h2><button class="close" id="closeBtn" aria-label="Close">×</button></div><div id="modalBody"></div></section>
+</div>
+<script>
+const wrap=document.getElementById('modalWrap'),title=document.getElementById('modalTitle'),body=document.getElementById('modalBody'),modeLabel=document.getElementById('modeLabel');
+let mode='SOLO',section='mode';
+function openPanel(name){section=name;wrap.classList.add('show');if(name==='mode'){title.textContent='SELECT BATTLE MODE';body.innerHTML='<p>Choose how you want to enter the battlefield.</p><div class="choices"><button class="choice '+(mode==='SOLO'?'selected':'')+'" data-mode="SOLO">SOLO</button><button class="choice '+(mode==='DUO'?'selected':'')+'" data-mode="DUO">DUO</button><button class="choice '+(mode==='SQUAD'?'selected':'')+'" data-mode="SQUAD">SQUAD</button></div><button class="confirm" id="saveMode">CONFIRM MODE</button><p class="hint">Online matchmaking will be added in a later development stage.</p>';}else if(name==='character'){title.textContent='OPERATOR';body.innerHTML='<p>Your first operator is being prepared.</p><div class="choices"><button class="choice selected">RECRUIT</button><button class="choice" disabled>COMING SOON</button><button class="choice" disabled>COMING SOON</button></div><p class="hint">Character models, outfits and customisation will arrive with the 3D player system.</p>';}else if(name==='inventory'){title.textContent='LOADOUT';body.innerHTML='<p>Your equipment locker is empty for now.</p><div class="choices"><button class="choice selected">WEAPONS</button><button class="choice">ARMOR</button><button class="choice">BAG</button></div><p class="hint">Weapons, attachments and loot will be added in the gameplay development stage.</p>';}else{title.textContent='SETTINGS';body.innerHTML='<p>Settings will be connected when the game controls and graphics system are added.</p><div class="choices"><button class="choice selected">GRAPHICS</button><button class="choice">AUDIO</button><button class="choice">CONTROLS</button></div><p class="hint">This lobby preview does not yet save game settings.</p>';}}
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
+document.getElementById('settingsBtn').addEventListener('click',()=>openPanel('settings'));
+document.getElementById('playBtn').addEventListener('click',()=>openPanel('mode'));
+document.getElementById('closeBtn').addEventListener('click',()=>wrap.classList.remove('show'));
+wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.classList.remove('show')});
+body.addEventListener('click',e=>{const choice=e.target.closest('[data-mode]');if(choice){mode=choice.dataset.mode;body.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x.dataset.mode===mode));}if(e.target.id==='saveMode'){modeLabel.textContent='CLASSIC · '+mode;wrap.classList.remove('show');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')wrap.classList.remove('show')});
+</script>
 </body>
 </html>
