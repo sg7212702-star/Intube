@@ -159,5 +159,57 @@ document.getElementById('startBtn').addEventListener('click',()=>{enterLandscape
 window.addEventListener('online',()=>{});window.addEventListener('offline',()=>{});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shade.classList.remove('open')});
 </script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+window.launch3DScene = function(){
+ const screen=document.getElementById('battleScreen');
+ screen.innerHTML='<div id="world3d" style="position:absolute;inset:0"></div><div class="bhud"><div class="bhudbox"><b>MAX BATTLE PRO</b><br><span id="phaseText">ISLAND OVERVIEW · PLANE INBOUND</span></div><div class="bhudright"><div class="bhudbox">AI ENEMIES: <b>12</b><br>STATUS: <b>READY</b></div><button id="exit3d">EXIT</button></div></div><div id="dropLabel">ISLAND APPROACH<small>PREPARING PARACHUTE DROP</small></div><div class="bhudbox" style="position:absolute;bottom:16px;left:16px">3D ISLAND · NEXUS ARCHIPELAGO</div>';
+ document.getElementById('exit3d').onclick=()=>location.reload();
+ const host=document.getElementById('world3d');
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8dc);scene.fog=new THREE.Fog(0x9bc8dc,260,900);
+ const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,1600);
+ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xd9efff,0x40533b,2.0));
+ const sun=new THREE.DirectionalLight(0xffe5b6,3.0);sun.position.set(-180,260,120);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-260;sun.shadow.camera.right=260;sun.shadow.camera.top=260;sun.shadow.camera.bottom=-260;scene.add(sun);
+ const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),new THREE.MeshStandardMaterial({color:0x286c83,roughness:.36,metalness:.12}));ocean.rotation.x=-Math.PI/2;ocean.position.y=-8;scene.add(ocean);
+ // Original island silhouette and raised terrain
+ const landShape=new THREE.Shape();landShape.moveTo(-190,-110);landShape.bezierCurveTo(-250,-30,-185,135,-85,160);landShape.bezierCurveTo(5,205,175,135,205,45);landShape.bezierCurveTo(245,-55,135,-170,30,-155);landShape.bezierCurveTo(-65,-195,-145,-170,-190,-110);
+ const landGeo=new THREE.ShapeGeometry(landShape,48);landGeo.rotateX(-Math.PI/2);
+ const land=new THREE.Mesh(landGeo,new THREE.MeshStandardMaterial({color:0x66844c,roughness:1,side:THREE.DoubleSide}));land.position.y=-5.4;land.receiveShadow=true;scene.add(land);
+ const terrain=new THREE.Mesh(new THREE.CylinderGeometry(170,195,16,64,1,true),new THREE.MeshStandardMaterial({color:0x665b43,roughness:1}));terrain.position.y=-10;scene.add(terrain);
+ // rolling hills
+ for(let i=0;i<34;i++){const a=i*2.399,r=45+(i%7)*17,x=Math.cos(a)*r,z=Math.sin(a)*r;const h=9+(i%5)*3;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshStandardMaterial({color:i%3===0?0x526f43:0x718b50,roughness:1}));hill.scale.set(22+(i%4)*5,h,18+(i%3)*5);hill.position.set(x,-1,z);hill.castShadow=true;hill.receiveShadow=true;scene.add(hill);}
+ // roads with smooth curved segments
+ const roadMat=new THREE.MeshStandardMaterial({color:0x77786b,roughness:1});
+ function road(points,width=5){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],-3.8,p[1])));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,90,width,7,false),roadMat);mesh.scale.y=.22;scene.add(mesh)}
+ road([[-175,-55],[-100,-25],[-35,10],[35,28],[105,0],[175,48]],5);
+ road([[-65,-155],[-35,-90],[10,-25],[35,60],[75,145]],4);
+ // districts and detailed building blocks
+ const mats=[0x9b9a87,0x777f83,0xb4a58a,0x64757b,0xc1b89d].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.86}));
+ function building(x,z,w,d,h,idx){const g=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats[idx%mats.length]);base.position.y=h/2-3.5;base.castShadow=true;base.receiveShadow=true;g.add(base);const roof=new THREE.Mesh(new THREE.BoxGeometry(w+1,1.1,d+1),new THREE.MeshStandardMaterial({color:idx%2?0x343e43:0x4a4640,roughness:.9}));roof.position.y=h-3.5;g.add(roof);const winmat=new THREE.MeshStandardMaterial({color:0x9bc4c8,emissive:0x29424a,roughness:.4});for(let y=4;y<h-2;y+=4){for(let xx=-w/2+2;xx<w/2-1;xx+=3){const win=new THREE.Mesh(new THREE.BoxGeometry(.9,1.25,.12),winmat);win.position.set(xx,y-3.5,d/2+.07);g.add(win);const win2=win.clone();win2.position.z=-d/2-.07;g.add(win2)}}g.position.set(x,0,z);scene.add(g)}
+ const districts=[[-105,-75],[-20,-95],[90,-60],[-115,55],[10,92],[120,70]];
+ districts.forEach((p,di)=>{for(let i=0;i<8;i++){const x=p[0]+(i%4)*13-20,z=p[1]+Math.floor(i/4)*15;building(x,z,8+(i%3)*2,8+(i%2)*3,7+(i%4)*3,di+i)}});
+ // trees in clustered forest belts
+ const trunkMat=new THREE.MeshStandardMaterial({color:0x59402a}),leafMats=[0x234d32,0x2e6038,0x3c7040].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
+ for(let i=0;i<260;i++){const a=i*2.399,r=95+(i%9)*8,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<150&&Math.abs(z)<120&&i%3===0)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.45,.7,4,6),trunkMat);trunk.position.set(x,-1,z);trunk.castShadow=true;scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(3.2+(i%3),8+(i%4),7),leafMats[i%3]);crown.position.set(x,5,z);crown.castShadow=true;scene.add(crown)}
+ // shoreline rocks, small compound props
+ for(let i=0;i<45;i++){const a=i/45*Math.PI*2,r=178+(i%4)*3;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(2+(i%3),0),new THREE.MeshStandardMaterial({color:0x777d78,roughness:1}));rock.position.set(Math.cos(a)*r,-3,Math.sin(a)*r);rock.scale.y=.6;scene.add(rock)}
+ // plane and drop route
+ const plane=new THREE.Group();const fus=new THREE.Mesh(new THREE.CapsuleGeometry(2.1,20,5,10),new THREE.MeshStandardMaterial({color:0x53616b,metalness:.45,roughness:.55}));fus.rotation.z=Math.PI/2;plane.add(fus);const wing=new THREE.Mesh(new THREE.BoxGeometry(5,1,46),new THREE.MeshStandardMaterial({color:0x34434e,metalness:.35,roughness:.55}));plane.add(wing);const tail=new THREE.Mesh(new THREE.BoxGeometry(3,1,12),wing.material);tail.position.set(-11,2,0);plane.add(tail);plane.position.set(-260,115,-180);plane.rotation.y=.45;scene.add(plane);
+ const clouds=[];for(let i=0;i<14;i++){const cl=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.55}));cl.scale.set(15,4,8);cl.position.set(-260+i*43,105+(i%3)*7,-220+(i%5)*35);scene.add(cl);clouds.push(cl)}
+ let t=0,mode='plane';const clock=new THREE.Clock();
+ function animate(){if(!screen.classList.contains('active'))return;requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);t+=dt;
+  if(mode==='plane'){plane.position.x+=dt*32;camera.position.lerp(new THREE.Vector3(plane.position.x-65,plane.position.y+55,plane.position.z+105),.025);camera.lookAt(0,10,0);if(plane.position.x>245){mode='overview';document.getElementById('phaseText').textContent='FULL ISLAND OVERVIEW';document.getElementById('dropLabel').innerHTML='ISLAND BELOW<small>CAMERA DESCENDING TO DROP ZONE</small>'}}
+  else if(mode==='overview'){camera.position.lerp(new THREE.Vector3(0,265,300),.018);camera.lookAt(0,0,0);if(t>12){mode='parachute';document.getElementById('phaseText').textContent='PARACHUTE DROP';document.getElementById('dropLabel').innerHTML='PARACHUTE DROP<small>DESCENDING OVER THE ISLAND</small>'}}
+  else {camera.position.lerp(new THREE.Vector3(30,92,115),.018);camera.lookAt(0,0,0);if(t>19){document.getElementById('dropLabel').innerHTML='LANDING ZONE<small>3D ISLAND PREVIEW · PLAYER CONTROLS NEXT</small>'}}
+  renderer.render(scene,camera);
+ }
+ animate();
+ window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+};
+</script>
 </body>
 </html>
