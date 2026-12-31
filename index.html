@@ -178,7 +178,7 @@ window.launch3DScene = function(){
  // Original island silhouette and raised terrain
  const landShape=new THREE.Shape();landShape.moveTo(-190,-110);landShape.bezierCurveTo(-250,-30,-185,135,-85,160);landShape.bezierCurveTo(5,205,175,135,205,45);landShape.bezierCurveTo(245,-55,135,-170,30,-155);landShape.bezierCurveTo(-65,-195,-145,-170,-190,-110);
  const landGeo=new THREE.ShapeGeometry(landShape,48);landGeo.rotateX(-Math.PI/2);
- const land=new THREE.Mesh(landGeo,new THREE.MeshStandardMaterial({color:0x66844c,roughness:1,side:THREE.DoubleSide}));land.position.y=-5.4;land.receiveShadow=true;scene.add(land);
+ const land=new THREE.Mesh(landGeo,new THREE.MeshStandardMaterial({color:0x66844c,roughness:1,side:THREE.DoubleSide}));land.position.y=-3.5;land.receiveShadow=true;scene.add(land);
  const terrain=new THREE.Mesh(new THREE.CylinderGeometry(170,195,16,64,1,true),new THREE.MeshStandardMaterial({color:0x665b43,roughness:1}));terrain.position.y=-10;scene.add(terrain);
  // rolling hills
  for(let i=0;i<34;i++){const a=i*2.399,r=45+(i%7)*17,x=Math.cos(a)*r,z=Math.sin(a)*r;const h=9+(i%5)*3;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshStandardMaterial({color:i%3===0?0x526f43:0x718b50,roughness:1}));hill.scale.set(22+(i%4)*5,h,18+(i%3)*5);hill.position.set(x,-1,z);hill.castShadow=true;hill.receiveShadow=true;scene.add(hill);}
@@ -222,7 +222,7 @@ window.launch3DScene = function(){
  const clouds=[];for(let i=0;i<14;i++){const cl=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.55}));cl.scale.set(15,4,8);cl.position.set(-260+i*43,105+(i%3)*7,-220+(i%5)*35);scene.add(cl);clouds.push(cl)}
 
  // Third-person playable ground view: player remains visible while camera orbits 360 degrees.
- const player=new THREE.Group();player.position.set(0,0,35);scene.add(player);
+ const player=new THREE.Group();player.position.set(0,-3.5,35);scene.add(player);
  const skin=new THREE.MeshStandardMaterial({color:0xb9825e,roughness:.82});
  const dark=new THREE.MeshStandardMaterial({color:0x202c35,roughness:.82});
  const vest=new THREE.MeshStandardMaterial({color:0x53664c,roughness:.9});
@@ -241,7 +241,7 @@ window.launch3DScene = function(){
  const rifle=part(player,new THREE.BoxGeometry(.12,.13,1.05),new THREE.MeshStandardMaterial({color:0x171e22,metalness:.55,roughness:.45}),.62,1.55,.18);rifle.rotation.x=-.12;
  // compact terrain detail near the player for a convincing ground-level perspective
  for(let i=0;i<80;i++){const a=i*2.4,r=10+(i%9)*4,x=Math.cos(a)*r,z=35+Math.sin(a)*r;const tuft=part(scene,new THREE.ConeGeometry(.28,.8,5),leafMats[i%3],x,-3.15,z);tuft.rotation.z=.2}
- const groundMark=new THREE.Mesh(new THREE.CircleGeometry(1.2,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));groundMark.rotation.x=-Math.PI/2;groundMark.position.set(0,-3.15,35);scene.add(groundMark);
+ const groundMark=new THREE.Mesh(new THREE.CircleGeometry(1.2,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));groundMark.rotation.x=-Math.PI/2;groundMark.position.set(0,-3.48,35);scene.add(groundMark);
  // HUD and mobile controls
  host.insertAdjacentHTML('beforeend',`<div id="movePad" style="position:absolute;left:22px;bottom:22px;width:116px;height:116px;border:2px solid #ffffff88;border-radius:50%;background:#06152277;touch-action:none"><div id="moveKnob" style="position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:#dcecf0bb;border:2px solid white"></div></div><div id="lookHint" style="position:absolute;right:15px;bottom:20px;color:white;background:#071522a8;padding:8px 11px;border-radius:7px;font:10px Arial;pointer-events:none">DRAG RIGHT SIDE TO ROTATE CAMERA</div><div style="position:absolute;right:18px;bottom:60px;display:flex;gap:8px"><button id="jump3d" style="border:1px solid #fff9;background:#122637e8;border-radius:50%;width:58px;height:58px;color:white;font-weight:bold">JUMP</button><button id="fire3d" style="border:2px solid #fff9;background:#b83e2be8;border-radius:50%;width:68px;height:68px;color:white;font-weight:bold">FIRE</button></div><div class="bhudbox" style="position:absolute;left:50%;top:12px;transform:translateX(-50%)">MOVE: WASD / JOYSTICK · CAMERA: DRAG</div>`);
  const pad=document.getElementById('movePad'),knob=document.getElementById('moveKnob');let moveX=0,moveY=0,padOn=false,yaw=0,pitch=.22,lookOn=false,lastX=0,lastY=0,fireHeld=false;
@@ -251,7 +251,7 @@ window.launch3DScene = function(){
  renderer.domElement.addEventListener('pointermove',e=>{if(lookOn){yaw-=(e.clientX-lastX)*.006;pitch=Math.max(-.12,Math.min(.72,pitch+(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY}});
  renderer.domElement.addEventListener('pointerup',()=>lookOn=false);renderer.domElement.addEventListener('pointercancel',()=>lookOn=false);
  const keys={};window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
- document.getElementById('jump3d').onclick=()=>{player.position.y=.9;setTimeout(()=>player.position.y=0,420)};
+ document.getElementById('jump3d').onclick=()=>{player.position.y=-2.6;setTimeout(()=>player.position.y=-3.5,420)};
  document.getElementById('fire3d').addEventListener('pointerdown',()=>{fireHeld=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>document.getElementById('fire3d').addEventListener(ev,()=>fireHeld=false));
  document.getElementById('exit3d').onclick=()=>location.reload();
  const clock=new THREE.Clock();let yawBody=0;
