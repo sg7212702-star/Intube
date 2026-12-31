@@ -300,7 +300,7 @@ window.launch3DScene = function(){
   camera.position.lerp(target.clone().add(behind),.16);camera.lookAt(target.clone().add(new THREE.Vector3(0,Math.tan(pitch)*8,0)));
   // Gentle sky movement and water shimmer
   ocean.material.color.setHSL(.52,.48,.29+Math.sin(performance.now()*.0004)*.012);
-  document.getElementById('phaseText').textContent='GROUND COMBAT · THIRD-PERSON';
+  
   renderer.render(scene,camera);
  }
  animate();
