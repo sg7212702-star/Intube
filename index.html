@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="20270101-08">
+<meta name="app-build" content="20270101-09">
 <link rel="manifest" href="./manifest.json?v=20270101-06">
 <meta name="description" content="MAX BATTLE PRO — Survive. Fight. Dominate.">
 <title>MAX BATTLE PRO</title>
@@ -57,6 +57,11 @@ body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 53%
 #dropLabel small{display:block;font-size:11px;letter-spacing:.2em;margin-top:8px}
 @media(orientation:portrait) and (max-width:900px){#battleScreen{width:100dvh;height:100dvw;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}}
 
+
+#lobbyCharacter3d{position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%);width:min(42vw,390px);height:min(76vh,650px);pointer-events:none}
+#lobbyCharacter3d canvas{width:100%;height:100%;display:block}
+.player{display:none!important}
+@media(max-width:700px){#lobbyCharacter3d{width:58vw;height:66vh;top:48%}}
 </style>
 </head>
 <body>
@@ -64,7 +69,7 @@ body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 53%
 <div class="world" aria-hidden="true"><div class="glow"></div><div class="peak"></div><div class="peak p2"></div><div class="peak p3"></div><div class="city"><i class="building"></i><i class="building"></i><i class="building"></i><i class="building"></i><i class="building"></i><i class="building"></i></div><div class="haze"></div><div class="floor"></div></div>
 <header class="topbar"><button class="profile-chip" data-panel="profile" aria-label="Open player profile"><span class="profile-avatar"><span>👤</span></span><span class="profile-meta"><b>PLAYER</b><small>LEVEL 1 · VIEW PROFILE</small></span></button><div class="topdata"><button class="topbtn" data-panel="settings" aria-label="Settings">⚙</button></div></header>
 <nav class="leftnav"><button class="navbtn" data-panel="store"><span>▣</span> STORE</button><button class="navbtn" data-panel="royale"><span>✧</span> LUCK ROYALE</button><button class="navbtn" data-panel="events"><span>◈</span> EVENTS</button></nav>
-<div class="pedestal"></div><div class="player" aria-label="Preview operator"><div class="operator"><i class="face"></i><i class="armor"></i><i class="strap"></i><i class="gun"></i></div></div>
+<div class="pedestal"></div><div id="lobbyCharacter3d" aria-label="3D operator preview"></div>
 <aside class="rightpanel"><div class="event"><b>✦ FIELD OPERATIONS</b><small>New missions are coming soon</small></div><div class="event"><b>◈ BATTLE PASS</b><small>Season 01 · Operator rewards</small></div></aside>
 <nav class="bottomnav"><button data-panel="vault"><span>▣</span> VAULT</button><button data-panel="weapon"><span>⚔</span> WEAPON</button><button data-panel="character"><span>♙</span> CHARACTER</button><button data-panel="preset"><span>◫</span> PRESET</button></nav>
 <section class="matchbox"><div id="quickLoad"><i></i><i></i><i></i> LOADING BATTLE</div><button class="start" id="startBtn">START</button><div class="sub">OFFLINE BATTLE ROYALE · SURVIVE TO THE END</div></section>
@@ -162,6 +167,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')shade.classList.remo
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+const OPERATOR_MODEL_URL='https://mint.gg/free-3d-models/download/indian-army-soldier.glb';
+let sharedOperator=null;
+const operatorLoader=new GLTFLoader();
+operatorLoader.load(OPERATOR_MODEL_URL,gltf=>{sharedOperator=gltf.scene;sharedOperator.scale.setScalar(1.55);sharedOperator.rotation.y=Math.PI;initLobbyOperator();},undefined,err=>{console.warn('3D operator model could not load',err);const host=document.getElementById('lobbyCharacter3d');if(host)host.innerHTML='<div style="color:#ffd56a;text-align:center;padding-top:45%">3D OPERATOR MODEL<br><small>MODEL DOWNLOAD FAILED</small></div>';});
+function initLobbyOperator(){const host=document.getElementById('lobbyCharacter3d');if(!host||!sharedOperator)return;host.innerHTML='';const s=new THREE.Scene();s.background=null;const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,1.7,6.2);cam.lookAt(0,1.55,0);s.add(new THREE.HemisphereLight(0xe5f5ff,0x28333a,2.2));const key=new THREE.DirectionalLight(0xffe0b0,3);key.position.set(-3,6,5);s.add(key);const rim=new THREE.DirectionalLight(0x65cfff,2);rim.position.set(4,3,-3);s.add(rim);const model=sharedOperator.clone(true);model.position.y=-1.55;s.add(model);const r=new THREE.WebGLRenderer({alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.setSize(host.clientWidth,host.clientHeight);r.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(r.domElement);const tick=()=>{if(!host.isConnected)return;model.rotation.y=Math.PI+Math.sin(performance.now()*.00035)*.12;r.render(s,cam);requestAnimationFrame(tick)};tick();window.addEventListener('resize',()=>{if(!host.isConnected)return;cam.aspect=host.clientWidth/host.clientHeight;cam.updateProjectionMatrix();r.setSize(host.clientWidth,host.clientHeight)});}
 
 window.launch3DScene = function(){
  const screen=document.getElementById('battleScreen');
@@ -223,6 +234,7 @@ window.launch3DScene = function(){
 
  // Third-person playable ground view: player remains visible while camera orbits 360 degrees.
  const player=new THREE.Group();player.position.set(0,-3.5,35);scene.add(player);
+ if(sharedOperator){const realOperator=sharedOperator.clone(true);realOperator.scale.setScalar(1.55);realOperator.rotation.y=Math.PI;realOperator.position.y=0;player.add(realOperator);}
  const skin=new THREE.MeshStandardMaterial({color:0xb9825e,roughness:.82});
  const dark=new THREE.MeshStandardMaterial({color:0x202c35,roughness:.82});
  const vest=new THREE.MeshStandardMaterial({color:0x53664c,roughness:.9});
@@ -230,15 +242,15 @@ window.launch3DScene = function(){
  const boot=new THREE.MeshStandardMaterial({color:0x151d22,roughness:.9});
  function part(parent,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
  // boots, legs, torso, arms, head, helmet, backpack and shoulder weapon
- part(player,new THREE.BoxGeometry(.42,.22,.65),boot,-.24,.18,0);part(player,new THREE.BoxGeometry(.42,.22,.65),boot,.24,.18,0);
- part(player,new THREE.CapsuleGeometry(.19,.72,4,8),pants,-.24,.72,0);part(player,new THREE.CapsuleGeometry(.19,.72,4,8),pants,.24,.72,0);
- part(player,new THREE.BoxGeometry(.78,.9,.42),vest,0,1.55,0);
- part(player,new THREE.BoxGeometry(.82,.2,.45),dark,0,1.12,0);
- part(player,new THREE.CapsuleGeometry(.15,.68,4,8),vest,-.53,1.55,0);part(player,new THREE.CapsuleGeometry(.15,.68,4,8),vest,.53,1.55,0);
- part(player,new THREE.SphereGeometry(.25,16,12),skin,0,2.23,0);
- part(player,new THREE.SphereGeometry(.29,16,10),dark,0,2.4,-.015);
- part(player,new THREE.BoxGeometry(.42,.5,.24),dark,0,1.55,-.31);
- const rifle=part(player,new THREE.BoxGeometry(.12,.13,1.05),new THREE.MeshStandardMaterial({color:0x171e22,metalness:.55,roughness:.45}),.62,1.55,.18);rifle.rotation.x=-.12;
+ if(!sharedOperator)part(player,new THREE.BoxGeometry(.42,.22,.65),boot,-.24,.18,0);if(!sharedOperator)part(player,new THREE.BoxGeometry(.42,.22,.65),boot,.24,.18,0);
+ if(!sharedOperator)part(player,new THREE.CapsuleGeometry(.19,.72,4,8),pants,-.24,.72,0);if(!sharedOperator)part(player,new THREE.CapsuleGeometry(.19,.72,4,8),pants,.24,.72,0);
+ if(!sharedOperator)part(player,new THREE.BoxGeometry(.78,.9,.42),vest,0,1.55,0);
+ if(!sharedOperator)part(player,new THREE.BoxGeometry(.82,.2,.45),dark,0,1.12,0);
+ if(!sharedOperator)part(player,new THREE.CapsuleGeometry(.15,.68,4,8),vest,-.53,1.55,0);if(!sharedOperator)part(player,new THREE.CapsuleGeometry(.15,.68,4,8),vest,.53,1.55,0);
+ if(!sharedOperator)part(player,new THREE.SphereGeometry(.25,16,12),skin,0,2.23,0);
+ if(!sharedOperator)part(player,new THREE.SphereGeometry(.29,16,10),dark,0,2.4,-.015);
+ if(!sharedOperator)part(player,new THREE.BoxGeometry(.42,.5,.24),dark,0,1.55,-.31);
+ if(!sharedOperator)const rifle=part(player,new THREE.BoxGeometry(.12,.13,1.05),new THREE.MeshStandardMaterial({color:0x171e22,metalness:.55,roughness:.45}),.62,1.55,.18);rifle.rotation.x=-.12;
  // compact terrain detail near the player for a convincing ground-level perspective
  for(let i=0;i<80;i++){const a=i*2.4,r=10+(i%9)*4,x=Math.cos(a)*r,z=35+Math.sin(a)*r;const tuft=part(scene,new THREE.ConeGeometry(.28,.8,5),leafMats[i%3],x,-3.15,z);tuft.rotation.z=.2}
  const groundMark=new THREE.Mesh(new THREE.CircleGeometry(1.2,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));groundMark.rotation.x=-Math.PI/2;groundMark.position.set(0,-3.48,35);scene.add(groundMark);
