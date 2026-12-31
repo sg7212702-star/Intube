@@ -33,6 +33,30 @@ body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 53%
 @media(max-width:700px){.topbar{height:48px;padding:0 10px}.leftnav{left:8px;top:15%;width:105px;gap:5px}.navbtn{height:35px;padding:0 7px;font-size:8px}.navbtn span{font-size:13px;margin-right:4px}.rightpanel{right:8px;top:14%;width:110px;gap:4px}.event{padding:7px}.friend{padding:4px;font-size:8px}.player{height:64%;width:190px;bottom:12%}.bottomnav{left:8px;bottom:8px;max-width:55%;gap:3px}.bottomnav button{padding:8px 2px;font-size:7px}.bottomnav button span{display:block;margin:0}.matchbox{right:8px;bottom:8px;width:145px}.start{height:44px;font-size:17px}.modebar{padding:6px;font-size:8px}.sub{font-size:6px}.wallet{font-size:9px;padding:5px}.topbtn{width:28px;height:28px}.profile-chip{min-width:125px;gap:6px;padding-right:7px}.profile-avatar{width:32px;height:32px;flex-basis:32px;font-size:19px}.profile-meta b{font-size:9px}.profile-meta small{font-size:6px}}
 @media(max-height:480px){.topbar{height:42px}.leftnav{top:13%}.navbtn{height:31px}.rightpanel{top:12%;gap:4px}.event{padding:6px}.player{height:72%;bottom:9%}.bottomnav button{padding:7px 3px}.start{height:42px}.matchbox{gap:4px}}
 @media (orientation:portrait) and (max-width:900px){html,body{width:100%;height:100%;min-height:100%;overflow:hidden}.lobby{position:fixed!important;display:block!important;visibility:visible!important;top:50%!important;left:50%!important;width:100dvh!important;height:100dvw!important;min-height:0!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important}.modalshade{inset:auto;top:50%;left:50%;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}.modal{width:min(420px,90dvh);max-height:88dvw;overflow:auto}}
+
+/* In-page battle prototype */
+#quickLoad{display:none;align-items:center;justify-content:center;gap:5px;color:#f8d45f;font-size:9px;letter-spacing:.12em;margin-bottom:4px}
+#quickLoad.show{display:flex}
+#quickLoad i{width:5px;height:5px;border-radius:50%;background:#f8d45f;animation:dotpulse .65s infinite alternate}
+#quickLoad i:nth-child(2){animation-delay:.2s}#quickLoad i:nth-child(3){animation-delay:.4s}
+@keyframes dotpulse{to{opacity:.2;transform:scale(.55)}}
+#battleScreen{position:fixed;inset:0;z-index:50;display:none;overflow:hidden;background:#10251d;color:white;font-family:Arial,sans-serif}
+#battleScreen.active{display:block}
+#battleCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bhud{position:absolute;z-index:2;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.bhudbox{padding:7px 10px;border:1px solid #ffffff40;border-radius:7px;background:#06131dcc;font-size:10px;text-shadow:0 1px 3px #000}
+.bhudbox b{color:#ffe06a}.bhudright{display:flex;gap:6px}
+.bhud button{pointer-events:auto;border:1px solid #ffffff55;background:#071522e8;border-radius:7px;padding:8px 11px;font-weight:bold;font-size:10px}
+.bcontrols{position:absolute;z-index:3;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#joyBase{width:116px;height:116px;border:2px solid #ffffff60;border-radius:50%;background:#07152266;position:relative;pointer-events:auto;touch-action:none}
+#joyKnob{position:absolute;width:43px;height:43px;left:34px;top:34px;border-radius:50%;background:#d9e9ef99;border:2px solid white}
+.actionBtns{display:flex;gap:9px;align-items:end;pointer-events:auto}
+.actionBtns button{width:57px;height:57px;border-radius:50%;border:2px solid #ffffff9c;background:#0b1b2bd9;font-size:10px;font-weight:900}
+.actionBtns button.fire{width:70px;height:70px;background:#b93a26e8;border-color:#ffd6a3}
+#dropLabel{position:absolute;z-index:4;top:42%;left:50%;transform:translate(-50%,-50%);font-weight:1000;font-size:clamp(22px,5vw,48px);letter-spacing:.12em;color:#fff;text-shadow:0 3px 12px #000;text-align:center;pointer-events:none}
+#dropLabel small{display:block;font-size:11px;letter-spacing:.2em;margin-top:8px}
+@media(orientation:portrait) and (max-width:900px){#battleScreen{width:100dvh;height:100dvw;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}}
+
 </style>
 </head>
 <body>
@@ -43,15 +67,85 @@ body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 53%
 <div class="pedestal"></div><div class="player" aria-label="Preview operator"><div class="operator"><i class="face"></i><i class="armor"></i><i class="strap"></i><i class="gun"></i></div></div>
 <aside class="rightpanel"><div class="event"><b>✦ FIELD OPERATIONS</b><small>New missions are coming soon</small></div><div class="event"><b>◈ BATTLE PASS</b><small>Season 01 · Operator rewards</small></div></aside>
 <nav class="bottomnav"><button data-panel="vault"><span>▣</span> VAULT</button><button data-panel="weapon"><span>⚔</span> WEAPON</button><button data-panel="character"><span>♙</span> CHARACTER</button><button data-panel="preset"><span>◫</span> PRESET</button></nav>
-<section class="matchbox"><button class="start" id="startBtn">START</button><div class="sub">CHOOSE YOUR DROP · OWN YOUR BATTLE</div></section>
+<section class="matchbox"><div id="quickLoad"><i></i><i></i><i></i> LOADING BATTLE</div><button class="start" id="startBtn">START</button><div class="sub">CHOOSE YOUR DROP · OWN YOUR BATTLE</div></section>
 </div>
+
+<div id="battleScreen">
+<canvas id="battleCanvas"></canvas>
+<div class="bhud"><div class="bhudbox"><b>MAX BATTLE PRO</b><br><span id="phaseText">PLANE DROP</span></div><div class="bhudright"><div class="bhudbox">ALIVE: <b id="aliveCount">13</b><br>HP: <b id="hpCount">100</b></div><button id="exitBattle">EXIT</button></div></div>
+<div id="dropLabel">GET READY<small>JUMP WHEN YOU ARE OVER THE ISLAND</small></div>
+<div class="bcontrols"><div id="joyBase"><div id="joyKnob"></div></div><div class="actionBtns"><button id="jumpBtn">JUMP</button><button id="reloadBtn">RELOAD</button><button class="fire" id="fireBtn">FIRE</button></div></div>
+</div>
+
 <div class="loadscreen" id="loadScreen"><div class="loadpanel"><div class="loadwrap"><div class="loadring"></div><h2 id="loadTitle">PREPARING BATTLE</h2><b id="loadStatus">CHECKING CONNECTION...</b><div class="loadbar"><i id="loadFill"></i></div><div class="loadpct" id="loadPct">0%</div><p class="note" id="loadNote">Preparing your game session.</p></div></div></div>
 <div class="modalshade" id="shade" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><section class="modal"><div class="modalhead"><h2 id="modalTitle">SELECT GAME MODE</h2><button class="x" id="close">×</button></div><div id="modalContent"></div></section></div>
 <script>
 const shade=document.getElementById('shade'),content=document.getElementById('modalContent'),heading=document.getElementById('modalTitle');
 let panel='';
 function show(name){panel=name;shade.classList.add('open');{const labels={store:'STORE',royale:'LUCK ROYALE',events:'EVENTS',vault:'VAULT',weapon:'WEAPON LOADOUT',character:'CHARACTER',preset:'PRESET',settings:'SETTINGS',online:'ONLINE MULTIPLAYER',offline:'OFFLINE BATTLE',mail:'INBOX',friends:'FRIENDS',profile:'PLAYER PROFILE'};heading.textContent=labels[name]||'MAX BATTLE PRO';if(name==='profile'){content.innerHTML='<div class="profile-card"><div class="profile-big">👤</div><div><b>PLAYER</b><small>UID: NOT ASSIGNED</small><small>LEVEL 1 · NEW RECRUIT</small></div></div><div class="profile-stats"><div class="profile-stat"><b>0</b><small>GAMES</small></div><div class="profile-stat"><b>0</b><small>WINS</small></div><div class="profile-stat"><b>0</b><small>K/D</small></div></div><p class="note">Profile photo, player name, UID and match statistics will become editable when player accounts and game data are connected.</p>';return;}content.innerHTML='<p>'+({online:'Your device is connected to the internet. Online multiplayer will launch here once the multiplayer server, matchmaking and playable game are implemented. This preview does not yet contain a playable online match.',offline:'Your device is offline. Offline AI battle will launch here once the local 3D gameplay and bot systems are implemented. This preview does not yet contain a playable offline match.',store:'Weapon skins and cosmetics will be added after the core game systems.',royale:'Original rewards and cosmetic draws are planned for a future update.',events:'Season missions and limited-time events will appear here.',vault:'Your collected outfits and cosmetics will be stored here.',weapon:'Weapon selection, attachments and upgrade slots are planned for the gameplay build.',character:'Operator models, outfits and character customisation are planned for the 3D player stage.',preset:'Save your preferred weapon and equipment loadouts here in a future build.',settings:'Graphics, sound and mobile control settings will be connected during gameplay development.',mail:'Your game messages will appear here when account services are added.',friends:'Friends and online presence will be connected with the multiplayer server.'}[name]||'This section is planned for a future build.')+'</p><p class="note">Development preview — this feature is not connected yet.</p>';}}
-function startLoading(){const mode=navigator.onLine?'ONLINE MULTIPLAYER':'OFFLINE BATTLE';const screen=document.getElementById('loadScreen');screen.classList.add('active');document.getElementById('loadTitle').textContent=mode;const fill=document.getElementById('loadFill'),pct=document.getElementById('loadPct'),status=document.getElementById('loadStatus'),note=document.getElementById('loadNote'),ring=document.querySelector('.loadring');ring.style.display='block';fill.style.width='0%';pct.textContent='0%';status.textContent='CHECKING CONNECTION...';note.textContent='Preparing your game session on this screen.';let value=0;const timer=setInterval(()=>{value=Math.min(100,value+5);fill.style.width=value+'%';pct.textContent=value+'%';if(value===30)status.textContent='CHECKING '+mode+' MODE...';if(value===65)status.textContent='PREPARING GAME SESSION...';if(value===100){clearInterval(timer);ring.style.display='none';status.textContent='CONNECTION MODE DETECTED';note.textContent=mode+' selected. Actual playable 3D gameplay is not connected yet.';}},90)}
+let battleLoop=null,battleState=null;
+function startLoading(){
+ const quick=document.getElementById('quickLoad'),btn=document.getElementById('startBtn');
+ quick.classList.add('show');btn.disabled=true;btn.style.opacity='.7';
+ setTimeout(()=>{quick.classList.remove('show');btn.disabled=false;btn.style.opacity='';document.querySelector('.lobby').style.display='none';document.getElementById('battleScreen').classList.add('active');launchBattle();},950);
+}
+function launchBattle(){
+ const canvas=document.getElementById('battleCanvas'),ctx=canvas.getContext('2d');
+ const phase=document.getElementById('phaseText'),label=document.getElementById('dropLabel');
+ const alive=document.getElementById('aliveCount'),hp=document.getElementById('hpCount');
+ const state={x:0,y:0,landed:false,jumped:false,hp:100,shots:30,aim:0,bots:[],loot:[],keys:{},joyX:0,joyY:0,fire:false,last:0,zone:0};
+ battleState=state;
+ for(let i=0;i<12;i++)state.bots.push({x:(Math.random()-.5)*1500,y:(Math.random()-.5)*1100,hp:100,alive:true,phase:Math.random()*6});
+ for(let i=0;i<35;i++)state.loot.push({x:(Math.random()-.5)*1450,y:(Math.random()-.5)*1050,type:i%5===0?'MEDKIT':i%3===0?'AMMO':'LOOT',taken:false});
+ let planeX=-innerWidth*.7,dropT=0,lastShot=0;
+ function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+ resize();window.addEventListener('resize',resize);
+ function draw(){
+  const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);
+  // aerial island and terrain
+  ctx.fillStyle='#183c33';ctx.fillRect(0,0,w,h);
+  ctx.save();ctx.translate(w/2-state.x*.22,h/2-state.y*.22);
+  ctx.fillStyle='#477d49';ctx.beginPath();ctx.ellipse(0,0,Math.max(w,h)*.73,Math.max(w,h)*.62,-.12,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#a4a078';ctx.beginPath();ctx.ellipse(-w*.2,h*.16,w*.13,h*.08,-.5,0,7);ctx.fill();
+  ctx.fillStyle='#4c777a';ctx.beginPath();ctx.moveTo(-w*.55,-h*.2);ctx.bezierCurveTo(-w*.2,-h*.05,w*.05,-h*.4,w*.58,-h*.2);ctx.lineTo(w*.6,-h*.1);ctx.bezierCurveTo(w*.05,-h*.28,-w*.2,h*.15,-w*.55,-h*.05);ctx.fill();
+  // roads and buildings
+  ctx.strokeStyle='#b7ad83';ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(-w*.55,h*.2);ctx.quadraticCurveTo(-w*.1,-h*.15,w*.55,h*.13);ctx.stroke();
+  ctx.strokeStyle='#e4d9a0';ctx.lineWidth=2;ctx.stroke();
+  for(let i=0;i<42;i++){let x=Math.sin(i*91)*w*.48,y=Math.cos(i*37)*h*.4;ctx.fillStyle=i%4?'#9a9d89':'#c1b58e';ctx.fillRect(x-12,y-10,25,20);ctx.fillStyle='#4b5147';ctx.fillRect(x-8,y-6,17,12)}
+  // trees
+  for(let i=0;i<100;i++){let x=Math.sin(i*17.3)*w*.58,y=Math.cos(i*11.7)*h*.52;ctx.fillStyle='#153b2a';ctx.beginPath();ctx.arc(x,y,8+(i%4)*2,0,7);ctx.fill()}
+  // loot and bots
+  for(const l of state.loot){if(l.taken)continue;ctx.fillStyle=l.type==='MEDKIT'?'#e94b54':l.type==='AMMO'?'#f4d04e':'#63d9e8';ctx.fillRect(l.x-state.x-5,l.y-state.y-5,10,10)}
+  for(const b of state.bots){if(!b.alive)continue;ctx.fillStyle='#bd5144';ctx.beginPath();ctx.arc(b.x-state.x,b.y-state.y,9,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(b.x-state.x-10,b.y-state.y-16,20,3)}
+  // player
+  ctx.fillStyle='#f6d04d';ctx.beginPath();ctx.arc(0,0,12,0,7);ctx.fill();ctx.fillStyle='#17242a';ctx.fillRect(-5,-4,10,12);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(state.aim)*24,Math.sin(state.aim)*24);ctx.stroke();
+  ctx.restore();
+  if(!state.jumped){
+   ctx.fillStyle='#071522cc';ctx.fillRect(w*.28,h*.16,w*.44,5);ctx.fillStyle='#f7c947';ctx.fillRect(w*.28,h*.16,w*.44*Math.min(1,dropT/3),5);
+   // aircraft silhouette crosses sky
+   ctx.save();ctx.translate(planeX,h*.28);ctx.fillStyle='#d5e2e6';ctx.beginPath();ctx.moveTo(-55,0);ctx.lineTo(35,-7);ctx.lineTo(58,0);ctx.lineTo(35,7);ctx.closePath();ctx.fill();ctx.fillRect(-12,-24,13,48);ctx.restore();planeX+=3.2;
+   if(dropT>3.5){state.jumped=true;phase.textContent='PARACHUTE DROP';label.innerHTML='PARACHUTE DROP<small>DESCENDING TO THE ISLAND</small>'}
+  }else if(!state.landed){ctx.strokeStyle='#f4f4f4';ctx.lineWidth=2;ctx.beginPath();ctx.arc(w/2,h/2-20,42,Math.PI,0);ctx.stroke();ctx.beginPath();ctx.moveTo(w/2-42,h/2-20);ctx.lineTo(w/2,h/2+12);ctx.lineTo(w/2+42,h/2-20);ctx.stroke();if(dropT>6){state.landed=true;phase.textContent='BATTLE IN PROGRESS';label.style.display='none'}}
+  if(!state.landed)dropT+=.016;
+  else{
+   const speed=3.2;state.x+=(state.joyX+((state.keys.ArrowRight||state.keys.d)?1:0)-((state.keys.ArrowLeft||state.keys.a)?1:0))*speed;state.y+=(state.joyY+((state.keys.ArrowDown||state.keys.s)?1:0)-((state.keys.ArrowUp||state.keys.w)?1:0))*speed;
+   if(state.fire&&performance.now()-lastShot>250){lastShot=performance.now();const target=state.bots.find(b=>b.alive&&Math.hypot(b.x-state.x,b.y-state.y)<280);if(target){target.hp-=50;if(target.hp<=0)target.alive=false}}
+   for(const b of state.bots){if(!b.alive)continue;b.phase+=.02;b.x+=Math.cos(b.phase)*.45;b.y+=Math.sin(b.phase)*.45;if(Math.random()<.0015)state.hp=Math.max(0,state.hp-2)}
+   for(const l of state.loot){if(!l.taken&&Math.hypot(l.x-state.x,l.y-state.y)<22){l.taken=true;if(l.type==='MEDKIT')state.hp=Math.min(100,state.hp+25)}}
+  }
+  alive.textContent=1+state.bots.filter(b=>b.alive).length;hp.textContent=state.hp;
+  battleLoop=requestAnimationFrame(draw);
+ }
+ draw();
+}
+function closeBattle(){if(battleLoop)cancelAnimationFrame(battleLoop);document.getElementById('battleScreen').classList.remove('active');document.querySelector('.lobby').style.display='';document.getElementById('dropLabel').style.display='';}
+document.getElementById('exitBattle').addEventListener('click',closeBattle);
+document.getElementById('jumpBtn').addEventListener('click',()=>{if(battleState){battleState.jumped=true;battleState.landed=true;document.getElementById('dropLabel').style.display='none';document.getElementById('phaseText').textContent='BATTLE IN PROGRESS'}});
+document.getElementById('fireBtn').addEventListener('pointerdown',()=>{if(battleState)battleState.fire=true});['pointerup','pointercancel','pointerleave'].forEach(e=>document.getElementById('fireBtn').addEventListener(e,()=>{if(battleState)battleState.fire=false}));
+document.getElementById('reloadBtn').addEventListener('click',()=>{});
+const joy=document.getElementById('joyBase'),knob=document.getElementById('joyKnob');let joyActive=false;
+joy.addEventListener('pointerdown',e=>{joyActive=true;joy.setPointerCapture(e.pointerId);moveJoy(e)});joy.addEventListener('pointermove',e=>{if(joyActive)moveJoy(e)});function moveJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),m=Math.min(34,d),a=Math.atan2(dy,dx);knob.style.left=(34+Math.cos(a)*m)+'px';knob.style.top=(34+Math.sin(a)*m)+'px';if(battleState){battleState.joyX=Math.cos(a)*Math.min(1,d/34);battleState.joyY=Math.sin(a)*Math.min(1,d/34)}}function resetJoy(){joyActive=false;knob.style.left='34px';knob.style.top='34px';if(battleState){battleState.joyX=0;battleState.joyY=0}}joy.addEventListener('pointerup',resetJoy);joy.addEventListener('pointercancel',resetJoy);
+window.addEventListener('keydown',e=>{if(battleState)battleState.keys[e.key]=true});window.addEventListener('keyup',e=>{if(battleState)battleState.keys[e.key]=false});
 async function enterLandscape(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(err){/* Browser may require installation or may deny orientation lock. */}}
 document.getElementById('startBtn').addEventListener('click',()=>{enterLandscape();startLoading()});document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.panel)));document.getElementById('close').addEventListener('click',()=>shade.classList.remove('open'));shade.addEventListener('click',e=>{if(e.target===shade)shade.classList.remove('open')});
 window.addEventListener('online',()=>{});window.addEventListener('offline',()=>{});
