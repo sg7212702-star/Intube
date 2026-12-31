@@ -7,8 +7,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-build" content="20270101-05">
-<link rel="manifest" href="./manifest.json?v=20270101-05">
+<meta name="app-build" content="20270101-06">
+<link rel="manifest" href="./manifest.json?v=20270101-06">
 <meta name="description" content="MAX BATTLE PRO — Survive. Fight. Dominate.">
 <title>MAX BATTLE PRO</title>
 <style>
@@ -86,8 +86,16 @@ function show(name){panel=name;shade.classList.add('open');{const labels={store:
 let battleLoop=null,battleState=null;
 function startLoading(){
  const quick=document.getElementById('quickLoad'),btn=document.getElementById('startBtn');
- quick.classList.add('show');btn.disabled=true;btn.style.opacity='.7';
- setTimeout(()=>{quick.classList.remove('show');btn.disabled=false;btn.style.opacity='';document.querySelector('.lobby').style.display='none';document.getElementById('battleScreen').classList.add('active');launchBattle();},950);
+ if(btn.disabled)return;
+ quick.classList.add('show');
+ btn.disabled=true;btn.style.opacity='.7';btn.textContent='LOADING...';
+ // A short inline loading indicator only; no mode picker, modal, or separate loading page.
+ setTimeout(()=>{
+  quick.classList.remove('show');
+  document.querySelector('.lobby').style.display='none';
+  document.getElementById('battleScreen').classList.add('active');
+  launchBattle();
+ },700);
 }
 function launchBattle(){
  const canvas=document.getElementById('battleCanvas'),ctx=canvas.getContext('2d');
