@@ -89,6 +89,33 @@
 .glass-bottom .nav-create b{font-size:23px!important;color:#fff!important}
 @media(max-width:760px){.app{padding:12px 16px 112px}.top{height:55px;margin-bottom:14px}.top .brand{order:0}.top:before{margin-left:0;margin-right:auto;margin-right:10px;font-size:10px;padding:8px 12px}.top-actions{margin-left:auto}.launch-grid{grid-template-columns:1.5fr .9fr;gap:9px;margin-top:12px;margin-bottom:22px}.launch-card{height:164px;border-radius:19px}.launch-card strong{font-size:18px}.launch-card small{font-size:10px}.quick-tools{gap:5px;margin-bottom:25px}.quick-tools button{min-height:96px;font-size:10px}.quick-icon{width:36px;height:36px}.projects-heading h2{font-size:21px}.glass-bottom{left:9px!important;right:9px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}}
 
+
+/* Balanced launch cards and refined navigation */
+.launch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:690px;margin:10px auto 24px}
+.launch-card{height:clamp(138px,23vw,174px);min-width:0;border-radius:21px;padding:18px 12px;gap:6px;background:linear-gradient(145deg,rgba(126,92,193,.25),rgba(56,157,180,.17)),rgba(255,255,255,.045);border-color:rgba(206,190,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.25)}
+.launch-photo{background:linear-gradient(145deg,rgba(54,147,177,.24),rgba(119,83,183,.2)),rgba(255,255,255,.045)}
+.launch-card strong{font-size:clamp(16px,2.8vw,21px);letter-spacing:-.025em}
+.launch-card small{font-size:10px}
+.launch-label{top:12px;left:13px;font-size:15px}
+.free-tag{font-size:9px;padding:4px 8px}
+.glass-bottom{min-height:68px;padding:7px 8px!important}
+.glass-bottom .navbtn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:4px!important}
+.glass-bottom .navbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;color:#d8d1e9}
+.glass-bottom .navbtn span{font-size:9px;letter-spacing:.01em}
+.glass-bottom .nav-create{min-height:54px}
+.glass-bottom .nav-create svg{width:23px;height:23px;stroke:#fff;stroke-width:2}
+@media(max-width:760px){
+ .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 21px}
+ .launch-card{height:clamp(132px,36vw,158px);border-radius:18px}
+ .launch-card strong{font-size:16px}
+ .launch-card small{font-size:9px}
+ .free-tag{top:9px;right:8px}
+ .glass-bottom{left:8px!important;right:8px!important;min-height:66px;padding:6px 5px!important;border-radius:20px!important}
+ .glass-bottom .navbtn{padding:5px 1px!important}
+ .glass-bottom .navbtn svg{width:20px;height:20px}
+ .glass-bottom .navbtn span{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -130,11 +157,11 @@
 </main>
 </div>
 <nav class="bottom glass-bottom" aria-label="Main navigation">
- <button class="navbtn" onclick="document.getElementById('templateSection').scrollIntoView({behavior:'smooth'})"><b>▧</b><span>Templates</span></button>
- <button class="navbtn" onclick="document.getElementById('projectsSection').scrollIntoView({behavior:'smooth'})"><b>▱</b><span>Projects</span></button>
- <button class="navbtn nav-create" onclick="openCreate()"><b>＋</b><span>Create</span></button>
- <button class="navbtn" onclick="document.getElementById('allToolsSection').scrollIntoView({behavior:'smooth'})"><b>⌘</b><span>Tools</span></button>
- <button class="navbtn" onclick="notify('Settings panel will be added in the next update.')"><b>⚙</b><span>Settings</span></button>
+ <button class="navbtn" onclick="document.getElementById('templateSection').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Templates</span></button>
+ <button class="navbtn" onclick="document.getElementById('projectsSection').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><path d="m16 17 2.5-2.5 2 2L18 19.5 15 20z"/></svg><span>Projects</span></button>
+ <button class="navbtn nav-create" onclick="openCreate()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Create</span></button>
+ <button class="navbtn" onclick="document.getElementById('allToolsSection').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M14 7h6M4 17h6M14 17h6"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="17" r="2"/></svg><span>Tools</span></button>
+ <button class="navbtn" onclick="notify('Settings panel will be added in the next update.')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.6.9l-.3 1.5h-3l-.4-1.5a7.7 7.7 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.7 7.7 0 0 1 1.6-.9l.4-1.5h3l.3 1.5a7.7 7.7 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.8Z"/></svg><span>Settings</span></button>
 </nav>
 
 <section class="editor-screen" id="videoEditor" aria-label="Video editor">
