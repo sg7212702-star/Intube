@@ -145,6 +145,39 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(255,112,174,.14),transpar
 .glass-bottom .navbtn svg{color:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.55)) drop-shadow(0 0 7px rgba(255,105,176,.5))}
 .glass-bottom .nav-create{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,103,174,.22))!important;border-color:rgba(255,170,210,.35)!important;box-shadow:0 0 20px rgba(255,100,175,.16)!important}
 
+
+/* Screenshot-matched icy cyan + white palette with transparent rose-glow controls */
+:root{color-scheme:light;--bg:#fff;--panel:rgba(255,255,255,.52);--panel2:rgba(255,255,255,.7);--line:rgba(255,255,255,.72);--text:#15151b;--muted:#777b83;--pink:#ff68ad;--pink-soft:#ffb4d4;--cyan:#dffaff}
+body{background:linear-gradient(180deg,#dffaff 0%,#f5feff 10%,#fff 26%,#fff 100%)!important;color:#171820!important}
+.home-main{color:#171820}
+.home-main .section-head h2,.home-main .projects-heading h2,.home-main .toolcard h3,.home-main .quick-tools button>span:last-child{color:#171820!important}
+.home-main .section-head p,.home-main .projects-heading p,.home-main .toolcard p{color:#777b83!important}
+.top{background:linear-gradient(100deg,rgba(220,250,255,.65),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:0 12px;backdrop-filter:blur(22px)}
+.top .brand{color:#151820;text-shadow:0 1px 0 #fff8}
+.top .brand small{color:#68717b}
+.top .logo{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,190,220,.55));border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(255,102,173,.2)}
+.launch-card,.launch-photo{background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,228,240,.24)),rgba(125,199,241,.14)!important;border:1px solid rgba(255,125,181,.52)!important;color:#171820!important;backdrop-filter:blur(24px) saturate(155%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.35),0 0 19px rgba(255,105,174,.2),0 9px 28px rgba(80,150,185,.1)!important}
+.launch-card:after{background:rgba(255,125,185,.22)!important;filter:blur(35px)}
+.launch-card strong{color:#171820!important;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.launch-card small,.launch-label,.free-tag{color:#4c5360!important}
+.free-tag{background:rgba(255,255,255,.64)!important;border:1px solid rgba(255,255,255,.92)!important}
+.quick-tools button,.toolcard,.project-sort,.glass-bottom .navbtn,.home-main button,.top button{background:rgba(255,255,255,.36)!important;border:1px solid rgba(255,125,181,.38)!important;color:#24232b!important;backdrop-filter:blur(22px) saturate(160%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 13px rgba(255,105,174,.14),0 5px 18px rgba(255,105,174,.08)!important;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.quick-tools button:hover,.toolcard:hover,.project-sort:hover,.glass-bottom .navbtn:hover,.home-main button:active,.top button:active{background:rgba(255,224,239,.48)!important;border-color:rgba(255,87,160,.72)!important;box-shadow:inset 0 1px 0 #fff,0 0 20px rgba(255,90,163,.28),0 7px 22px rgba(255,105,174,.13)!important}
+.quick-icon,.toolcard .glyph,.emptyicon{background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,207,228,.46))!important;border:1px solid rgba(255,130,184,.42)!important;box-shadow:0 0 14px rgba(255,112,177,.18),inset 0 1px 0 #fff!important;color:#d83f89!important}
+.ui-icon{color:#d94c91!important;stroke:#d94c91!important;filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 5px rgba(255,111,179,.48))!important}
+.quick-tools button>span:last-child{color:#29252c!important}
+.project-empty{background:rgba(255,255,255,.43)!important;border:1px dashed rgba(255,123,180,.38)!important;color:#222!important;box-shadow:0 0 17px rgba(255,105,174,.08)}
+.glass-bottom{background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.9)!important;backdrop-filter:blur(28px) saturate(170%)!important;box-shadow:0 0 22px rgba(255,105,174,.18),0 10px 34px rgba(70,110,140,.13),inset 0 1px 0 #fff!important}
+.glass-bottom .navbtn{background:rgba(255,255,255,.2)!important;border-color:transparent!important;box-shadow:none!important;color:#68616b!important}
+.glass-bottom .navbtn svg{color:#d94c91!important;stroke:#d94c91!important;filter:drop-shadow(0 0 5px rgba(255,125,185,.6))!important}
+.glass-bottom .navbtn span{color:#403a44!important}
+.glass-bottom .nav-create{background:rgba(255,211,231,.42)!important;border:1px solid rgba(255,104,173,.48)!important;box-shadow:0 0 17px rgba(255,105,174,.24)!important}
+.modalwrap{background:rgba(220,244,249,.55)!important}
+.modal{background:rgba(255,255,255,.88)!important;color:#181820!important;border-color:rgba(255,255,255,.95)!important;box-shadow:0 18px 70px rgba(73,83,100,.2),0 0 25px rgba(255,105,174,.14)!important}
+.modal .choice,.modal .field,.modal .close{background:rgba(255,255,255,.7)!important;color:#222!important;border-color:rgba(255,120,180,.35)!important}
+.modal .muted,.modal small{color:#777!important}
+@media(max-width:760px){.top{padding:0 9px}.launch-card,.launch-photo{box-shadow:inset 0 1px 0 #fff,0 0 15px rgba(255,105,174,.2),0 6px 18px rgba(80,150,185,.09)!important}}
+
 </style>
 </head>
 <body>
