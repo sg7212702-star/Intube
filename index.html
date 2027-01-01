@@ -49,6 +49,46 @@
 @media(min-width:800px){.ed-preview{max-height:52vh}.ed-timeline{height:290px}.ed-track-labels{width:130px}}
 @media(max-height:720px){.ed-preview-wrap{flex:0 1 35vh}.ed-timeline{height:225px}.ed-bottom-tools{height:74px}}
 
+
+/* Reference-inspired premium glass home screen */
+.home-main{max-width:900px;margin:0 auto}
+.top{border:0;margin-bottom:18px}
+.top .brand{letter-spacing:0}
+.top .brand>div:last-child{font-size:15px}
+.top .brand small{display:none}
+.top:before{content:"STANDARD";order:0;margin-right:auto;margin-left:0;border:1px solid #ffffff24;border-radius:999px;padding:9px 17px;background:linear-gradient(110deg,rgba(145,108,255,.22),rgba(82,198,224,.12));backdrop-filter:blur(20px);font-size:12px;letter-spacing:.08em;font-weight:800;color:#e7dcff}
+.top .brand{order:-1}
+.top-actions{gap:8px}
+.launch-grid{display:grid;grid-template-columns:1.55fr .9fr;gap:12px;margin:12px 0 26px}
+.launch-card{height:188px;border:1px solid rgba(255,255,255,.15);border-radius:23px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;background:linear-gradient(135deg,rgba(117,91,193,.32),rgba(40,139,168,.2)),rgba(255,255,255,.055);backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 #ffffff18,0 14px 38px #0003;transition:transform .2s,border-color .2s}
+.launch-card:active{transform:scale(.985)}
+.launch-card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#8b6dff22;filter:blur(35px);top:-80px;right:-45px;pointer-events:none}
+.launch-card strong{font-size:clamp(18px,4vw,24px);font-weight:750;z-index:1}
+.launch-card small{font-size:11px;color:#b8b4c7;z-index:1}
+.launch-label{position:absolute;top:13px;left:15px;color:#d7c7ff;font-size:18px}
+.launch-photo{background:linear-gradient(145deg,rgba(55,139,170,.3),rgba(116,79,171,.22)),rgba(255,255,255,.05)}
+.free-tag{position:absolute;top:12px;right:12px;border:1px solid #ffffff25;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border-radius:999px;padding:5px 9px;font-size:10px;color:#eee}
+.quick-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0 30px}
+.quick-tools button{min-height:102px;border:1px solid transparent;border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#eee;font-size:11px;font-weight:650;padding:8px 3px}
+.quick-tools button:active{border-color:#9d7aff88;background:#9d7aff15}
+.quick-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(157,115,255,.2),rgba(61,193,222,.11));border:1px solid #ffffff12;color:#d9c8ff;font-size:20px}
+.quick-tools button>span:last-child{white-space:nowrap}
+.projects-section{margin:8px 0 28px}
+.projects-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.projects-heading h2{font-size:22px;letter-spacing:-.03em;margin:0}
+.projects-heading p{color:var(--muted);margin:7px 0 0;font-size:13px}
+.project-sort{width:42px;height:42px;border:1px solid #ffffff16;border-radius:13px;background:rgba(255,255,255,.055);backdrop-filter:blur(16px);font-size:22px}
+.project-empty{min-height:100px;padding:17px;background:rgba(255,255,255,.025);backdrop-filter:blur(18px)}
+.all-tools-section{padding-bottom:25px}
+.toolcard{cursor:pointer}
+.glass-bottom{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:700px;margin:auto;padding:9px 7px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:23px!important;background:rgba(24,23,34,.68)!important;backdrop-filter:blur(28px) saturate(155%)!important;box-shadow:0 12px 45px #0008,inset 0 1px 0 #ffffff17!important;justify-content:space-around!important}
+.glass-bottom .navbtn{flex:1;min-width:0;padding:6px 2px!important;gap:4px!important;border-radius:15px!important;color:#a9a5b8!important;font-size:9px!important}
+.glass-bottom .navbtn b{font-size:19px!important;color:#ddd4f3!important;font-weight:500}
+.glass-bottom .navbtn span{white-space:nowrap}
+.glass-bottom .nav-create{background:linear-gradient(135deg,rgba(145,104,255,.35),rgba(60,191,222,.18))!important;border:1px solid rgba(190,160,255,.3)!important;color:#fff!important}
+.glass-bottom .nav-create b{font-size:23px!important;color:#fff!important}
+@media(max-width:760px){.app{padding:12px 16px 112px}.top{height:55px;margin-bottom:14px}.top .brand{order:0}.top:before{margin-left:0;margin-right:auto;margin-right:10px;font-size:10px;padding:8px 12px}.top-actions{margin-left:auto}.launch-grid{grid-template-columns:1.5fr .9fr;gap:9px;margin-top:12px;margin-bottom:22px}.launch-card{height:164px;border-radius:19px}.launch-card strong{font-size:18px}.launch-card small{font-size:10px}.quick-tools{gap:5px;margin-bottom:25px}.quick-tools button{min-height:96px;font-size:10px}.quick-icon{width:36px;height:36px}.projects-heading h2{font-size:21px}.glass-bottom{left:9px!important;right:9px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}}
+
 </style>
 </head>
 <body>
@@ -57,36 +97,45 @@
   <div class="brand"><div class="logo">MC</div><div>MAX CUT PRO<small>CREATIVE EDITING STUDIO</small></div></div>
   <div class="top-actions"><button class="iconbtn desktop" aria-label="Search" onclick="notify('Search tools is coming with the tool library.')">⌕</button><button class="iconbtn" aria-label="Notifications" onclick="notify('You are all caught up.')">♧</button><button class="iconbtn" aria-label="Profile" onclick="notify('Profile settings will be available here.')">◉</button></div>
 </header>
-<main>
-<section class="hero">
-  <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
-  <h1>Make every cut<br>count.</h1>
-  <p>A focused workspace for video, photo, audio and design. Start a project and bring your ideas together.</p>
-  <div class="hero-actions"><button class="primary" onclick="openCreate()">＋ New Project</button><button class="ghost" onclick="notify('Choose a project from Recent Projects when you have saved one.')">Open Project ↗</button></div>
-</section>
-<div class="section-head"><div><h2>Quick start</h2><p>Jump straight into your next creation</p></div><button class="link" onclick="openCreate()">View all ↗</button></div>
-<section class="quick">
-  <button class="studio" onclick="startProject('Video')"><span class="glyph">▣</span><div><strong>New Video</strong><span>Multi-track editing</span></div></button>
-  <button class="studio" onclick="startProject('Photo')"><span class="glyph">▧</span><div><strong>Photo Edit</strong><span>Adjust and retouch</span></div></button>
-  <button class="studio" onclick="startProject('Design')"><span class="glyph">✳</span><div><strong>Graphic Design</strong><span>Posters and thumbnails</span></div></button>
-  <button class="studio" onclick="startProject('Audio')"><span class="glyph">≋</span><div><strong>Audio Studio</strong><span>Record and mix</span></div></button>
-</section>
-<div class="section-head"><div><h2>Creative tools</h2><p>Everything you need, neatly organised</p></div></div>
-<section class="tools">
-  <article class="toolcard"><div class="glyph">✂</div><h3>Video tools</h3><p>Cut, trim, split, speed and more</p></article>
-  <article class="toolcard"><div class="glyph">◈</div><h3>Photo tools</h3><p>Crop, colour, filters and layers</p></article>
-  <article class="toolcard"><div class="glyph">T</div><h3>Text & captions</h3><p>Typography and subtitles</p></article>
-  <article class="toolcard"><div class="glyph">♫</div><h3>Audio tools</h3><p>Waveforms, volume and effects</p></article>
-  <article class="toolcard"><div class="glyph">▤</div><h3>PDF Studio</h3><p>Pages, merge and conversion</p></article>
-  <article class="toolcard"><div class="glyph">◫</div><h3>Converter</h3><p>Media formats and resizing</p></article>
-  <article class="toolcard"><div class="glyph">✧</div><h3>Effects & filters</h3><p>Give your work a signature look</p></article>
-  <article class="toolcard"><div class="glyph">▦</div><h3>Utilities</h3><p>Compress, organise and export</p></article>
-</section>
-<div class="section-head"><div><h2>Recent projects</h2><p>Your local workspace</p></div><button class="link" onclick="notify('Your saved projects will appear here.')">See all</button></div>
-<section class="project-empty"><div class="emptyicon">▱</div><div><strong>No projects yet</strong><p>Create a new project to see your work here.</p></div></section>
+<main class="home-main">
+ <section class="launch-grid">
+  <button class="launch-card launch-video" onclick="startProject('Video')"><span class="launch-label">＋</span><strong>New video</strong><small>Start editing</small></button>
+  <button class="launch-card launch-photo" onclick="startProject('Photo')"><span class="free-tag">Free templates</span><strong>Edit photo</strong><small>Retouch & design</small></button>
+ </section>
+ <section class="quick-tools" id="templateSection">
+  <button onclick="notify('AutoCut will be available when the video editing engine is expanded.')"><span class="quick-icon">✂</span><span>AutoCut</span></button>
+  <button onclick="startProject('Photo')"><span class="quick-icon">◈</span><span>Retouch</span></button>
+  <button onclick="notify('AI Story Maker is planned for a future update.')"><span class="quick-icon">✧</span><span>AI story maker</span></button>
+  <button onclick="notify('AI Generator is planned for a future update.')"><span class="quick-icon">✦</span><span>AI generator</span></button>
+  <button onclick="notify('Auto captions will be added to the video editor.')"><span class="quick-icon">CC</span><span>Auto captions</span></button>
+  <button onclick="startProject('Photo')"><span class="quick-icon">▧</span><span>Photo editor</span></button>
+  <button onclick="startProject('Design')"><span class="quick-icon">▣</span><span>Cover maker</span></button>
+  <button onclick="document.getElementById('allToolsSection').scrollIntoView({behavior:'smooth'})"><span class="quick-icon">•••</span><span>All tools</span></button>
+ </section>
+ <section class="projects-section" id="projectsSection">
+  <div class="projects-heading"><div><h2>Projects</h2><p>Projects of Templates</p></div><button class="project-sort" onclick="notify('Project sorting options will be available here.')">☷</button></div>
+  <div class="project-empty"><div class="emptyicon">▱</div><div><strong>No projects yet</strong><p>Your edited projects will appear here.</p></div></div>
+ </section>
+ <section class="all-tools-section" id="allToolsSection"><div class="section-head"><div><h2>All tools</h2><p>Your creative workspace</p></div></div>
+ <section class="tools">
+  <article class="toolcard" onclick="startProject('Video')"><div class="glyph">✂</div><h3>Video Studio</h3><p>Cut, trim and edit clips</p></article>
+  <article class="toolcard" onclick="startProject('Photo')"><div class="glyph">◈</div><h3>Photo Studio</h3><p>Crop, colour and retouch</p></article>
+  <article class="toolcard" onclick="startProject('Design')"><div class="glyph">T</div><h3>Graphic Design</h3><p>Posters and thumbnails</p></article>
+  <article class="toolcard" onclick="startProject('Audio')"><div class="glyph">♫</div><h3>Audio Studio</h3><p>Record and mix audio</p></article>
+  <article class="toolcard" onclick="notify('PDF Studio is planned.')"><div class="glyph">▤</div><h3>PDF Studio</h3><p>Manage PDF pages</p></article>
+  <article class="toolcard" onclick="notify('Converter tools are planned.')"><div class="glyph">◫</div><h3>Converter</h3><p>Convert media formats</p></article>
+  <article class="toolcard" onclick="notify('Effects tools are planned.')"><div class="glyph">✧</div><h3>Effects</h3><p>Filters and visual effects</p></article>
+  <article class="toolcard" onclick="notify('Utility tools are planned.')"><div class="glyph">▦</div><h3>Utilities</h3><p>Compress and organise</p></article>
+ </section></section>
 </main>
 </div>
-<nav class="bottom"><button class="navbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Home</button><button class="navbtn" onclick="notify('Your saved projects will appear here.')"><b>▱</b>Projects</button><button class="navbtn" onclick="openCreate()"><b>⊕</b>Create</button><button class="navbtn" onclick="document.querySelector('.tools').scrollIntoView({behavior:'smooth'})"><b>▦</b>Tools</button><button class="navbtn" onclick="notify('Settings panel is planned.')"><b>⚙</b>Settings</button></nav>
+<nav class="bottom glass-bottom" aria-label="Main navigation">
+ <button class="navbtn" onclick="document.getElementById('templateSection').scrollIntoView({behavior:'smooth'})"><b>▧</b><span>Templates</span></button>
+ <button class="navbtn" onclick="document.getElementById('projectsSection').scrollIntoView({behavior:'smooth'})"><b>▱</b><span>Projects</span></button>
+ <button class="navbtn nav-create" onclick="openCreate()"><b>＋</b><span>Create</span></button>
+ <button class="navbtn" onclick="document.getElementById('allToolsSection').scrollIntoView({behavior:'smooth'})"><b>⌘</b><span>Tools</span></button>
+ <button class="navbtn" onclick="notify('Settings panel will be added in the next update.')"><b>⚙</b><span>Settings</span></button>
+</nav>
 
 <section class="editor-screen" id="videoEditor" aria-label="Video editor">
  <header class="ed-top">
