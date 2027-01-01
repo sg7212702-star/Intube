@@ -178,6 +178,44 @@ body{background:linear-gradient(180deg,#dffaff 0%,#f5feff 10%,#fff 26%,#fff 100%
 .modal .muted,.modal small{color:#777!important}
 @media(max-width:760px){.top{padding:0 9px}.launch-card,.launch-photo{box-shadow:inset 0 1px 0 #fff,0 0 15px rgba(255,105,174,.2),0 6px 18px rgba(80,150,185,.09)!important}}
 
+
+/* Screenshot blue controls: match the reference card blue */
+:root{--button-blue:#80c5f4;--button-blue-deep:#70b9ec;--button-blue-line:rgba(72,157,219,.38)}
+.launch-card,.launch-photo{
+ background:linear-gradient(145deg,rgba(137,204,248,.98),rgba(116,190,240,.98))!important;
+ border:1px solid rgba(255,255,255,.48)!important;
+ color:#101b2a!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 0 20px rgba(255,255,255,.14),0 0 18px rgba(255,113,177,.12)!important;
+}
+.launch-card:after{background:rgba(255,255,255,.18)!important}
+.quick-tools button,.toolcard,.project-sort{
+ background:linear-gradient(145deg,rgba(128,197,244,.2),rgba(112,185,236,.12))!important;
+ border:1px solid var(--button-blue-line)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 14px rgba(255,111,177,.13)!important;
+ color:#172333!important;
+}
+.quick-icon,.toolcard .glyph,.emptyicon{
+ background:linear-gradient(145deg,#8bcdf6,#75bced)!important;
+ border:1px solid rgba(255,255,255,.7)!important;
+ color:#102033!important;
+ box-shadow:0 0 12px rgba(255,255,255,.45),0 0 13px rgba(255,111,177,.18)!important;
+}
+.ui-icon{color:#fff!important;filter:drop-shadow(0 1px 2px rgba(22,65,96,.35)) drop-shadow(0 0 5px rgba(255,255,255,.7))!important}
+.quick-tools button>span:last-child,.toolcard h3{color:#172333!important}
+.toolcard p{color:#536575!important}
+.glass-bottom{
+ background:rgba(128,197,244,.22)!important;
+ border:1px solid rgba(255,255,255,.68)!important;
+ box-shadow:0 8px 30px rgba(65,145,201,.16),0 0 18px rgba(255,113,177,.15),inset 0 1px 0 rgba(255,255,255,.7)!important;
+}
+.glass-bottom .navbtn svg{color:#fff!important;filter:drop-shadow(0 1px 2px rgba(33,83,118,.4)) drop-shadow(0 0 5px rgba(255,255,255,.65))!important}
+.glass-bottom .navbtn span{color:#172333!important}
+.glass-bottom .nav-create{
+ background:linear-gradient(145deg,#8bcdf6,#75bced)!important;
+ border:1px solid rgba(255,255,255,.75)!important;
+ box-shadow:0 0 16px rgba(255,255,255,.45),0 0 17px rgba(255,111,177,.2)!important;
+}
+
 </style>
 </head>
 <body>
